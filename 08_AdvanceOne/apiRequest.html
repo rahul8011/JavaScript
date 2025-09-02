@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Request</title>
+    
+</head>
+<style>
+    *{
+        margin: 0%;
+        padding: 0%;
+        box-sizing: border-box;
+    }
+    nav{
+        background-color: white;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: fixed;   /* Stick to top */
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;       /* Full width */
+    z-index: 1000; 
+
+    }
+    nav a{
+        color: black;
+        border: 2px solid black;
+        border-radius: 4px;
+        background-color: rgb(201, 194, 194);
+    }
+     nav a:hover{
+        background-color:   #ff9800;
+    }
+    body {
+      font-family: Arial, sans-serif;
+    background-color: #212121;
+    color: white;
+    text-align: center;
+    padding: 70px 20px 20px; 
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background-color: #ff9800;
+      color: white;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #e68900;
+    }
+
+    /* Card styling */
+    .card {
+      background: #333;
+      border-radius: 15px;
+      padding: 20px;
+      max-width: 300px;
+      margin: 30px auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      display: none; /* hidden initially */
+    }
+
+    .card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 3px solid #ff9800;
+    }
+
+    .card h2 {
+      margin: 10px 0;
+      color: #ff9800;
+    }
+
+    .card p {
+      margin: 6px 0;
+      font-size: 15px;
+    }
+  </style>
+
+<body style="background-color: #212121; color: white;">
+    
+<!-- 0	UNSENT  ->	Client has been created. open() not called yet.
+1	OPENED ->	open() has been called.
+2	HEADERS_RECEIVED ->	send() has been called, and headers and status are available.
+3	LOADING ->	Downloading; responseText holds partial data.
+4	DONE ->	The operation is complete. -->
+<nav>
+    <a href="\">HOME</a>
+    <a target="_blank" href="https://www.youtube.com/@Rahulsingh-sl6fi">YouTube Channel</a>
+</nav>
+<h1>GitHub Profile Info</h1>
+<button id="fetchBtn">Click Me</button>
+<div id="profileCard" class="card"></div>
+</body>
+<script>
+    document.getElementById('fetchBtn').addEventListener('click', function(){
+        const requestUrl = 'https://api.github.com/users/rahul8011'
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', requestUrl);
+        xhr.onreadystatechange = function(){
+    console.log(xhr.readyState);
+    if(xhr.readyState === 4 && xhr.status === 200){
+        const data = JSON.parse(this.responseText);
+
+        const profileCard = document.getElementById('profileCard');
+        profileCard.innerHTML = `<img src="${data.avatar_url}" alt="Profile Picture">
+            <h2>@${data.login}</h2>
+            <p><strong>Followers:</strong> ${data.followers}</p>
+            <p><strong>Following:</strong> ${data.following}</p>
+            <p><strong>Public Repos:</strong> ${data.public_repos}</p>
+          `;
+          profileCard.style.display = "block";
+        }
+      };
+      xhr.send();
+    })
+</script>
+</html>

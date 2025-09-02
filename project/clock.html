@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local clock</title>
+</head>
+<body>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        nav{
+            display: flex;
+            justify-content: space-between;
+            background-color: white;
+            padding: 15px;
+        }
+        nav a{
+            color: black;
+            padding: 10px 12px;
+            border: 2px solid black;
+            border-radius: 5px;
+            box-shadow: 0px 4px 10px rgba(0,0,3);
+            cursor: pointer;
+        }
+        nav a:hover{
+            background-color: darkgray;
+        }
+        body{
+            background-color: #212121;
+            color: white;
+           
+        }
+        .center{
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        #clock{
+            font-size: 40px;
+            background-color: orange;
+            padding: 20px 50px;
+            margin-top: 10px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,3);
+            cursor: pointer;
+        }
+    </style>
+    <nav>
+        <a href="/" aria-current="page">Home</a>
+        <a target="_blank" href="https://www.youtube.com/@Rahulsingh-sl6fi">YouTube Channel</a>
+    </nav>
+    <div class="center">
+        <div id="banner"><span>Your Local Time</span></div>
+        <div id="clock"></div>
+    </div>
+    <script src="clock.js"></script>
+</body>
+</html>

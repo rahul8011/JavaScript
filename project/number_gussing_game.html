@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Gussing Game</title>
+</head>
+<style>
+    /* Keep your reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+
+    background: linear-gradient(135deg, #ff6ec4, #7873f5, #4ade80, #facc15);
+    background-size: 400% 400%;
+    animation: gradientAnimation 8s ease infinite;
+}
+
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Navbar */
+nav {
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    backdrop-filter: blur(8px);
+}
+
+nav a {
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 8px 12px;
+    border: 2px solid white;
+    border-radius: 5px;
+    box-shadow: 0px 3px 7px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+nav a:hover {
+    background-color: rgba(51, 39, 39, 0.8);
+}
+
+/* Heading & Instructions */
+h1 {
+    margin: 20px 0 10px;
+    text-align: center;
+    font-size: 2rem;
+    color: white;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+}
+
+p {
+    margin: 5px 0;
+    text-align: center;
+    color: white;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+}
+
+/* Form Styling */
+.form {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 10px;
+    width: 400px;
+    height: auto;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: white;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid black;
+    outline: none;
+}
+
+#subt {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background-color: black;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+#subt:hover {
+    background-color: black;
+}
+
+/* Results Section */
+.resultParas {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    margin-top: 20px;
+    width: 400px;
+    border-radius: 10px;
+    box-shadow: 0px 3px 10px rgba(0,0,0,0.2);
+    text-align: center;
+    color: white;
+}
+
+.resultParas p {
+    margin: 8px 0;
+    font-size: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 500px) {
+    nav {
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+    }
+    .form, .resultParas {
+        width: 90%;
+    }
+}
+
+
+</style>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a target="_blank" href="https://www.youtube.com/@Rahulsingh-sl6fi">YouTube Channel</a>
+    </nav>
+    <h1>Number Gussing Game</h1>
+    <p>Try and guess a random number between 1 and 100. </p>
+    <p>You have 10 attempts to guess the right number.</p>
+
+    <form class="form">
+        <label for="guessField" id="guess">Guess a number</label>
+        <input type="text" id="guessField" class="guessField">
+        <input type="submit" id="subt" value="Submit guess" class="guessSubmit">
+    </form>
+
+    <div class="resultParas">
+        <p>Previous Guess: <span class="guesses"></span></p>
+        <p>Guesses Remaning: <span class="lastResult">10</span></p>
+        <p class="lowOrHi"></p>
+    </div>
+
+    <script src="numberGame.js"></script>
+
+</body>
+</html>

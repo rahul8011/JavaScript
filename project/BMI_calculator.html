@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+</head>
+<style>
+    *{
+        margin: 0px;
+        box-sizing: border-box;
+    }
+  body {
+    height: 100vh;
+  margin: 0;
+  background: linear-gradient(270deg, #ff6ec4, #7873f5, #4ade80, #facc15, #ff6ec4);
+  background-size: 1000% 1000%;  /* Very large size for smooth animation */
+  animation: gradientMove 30s ease infinite;
+  }
+    nav{
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+        background-color: black;
+    }
+    nav a{
+        color: white;
+        text-decoration: none;
+    }
+    nav a.active{
+         padding: 8px 12px;
+         border: 2px solid white;
+         border-radius: 5px;
+         cursor: pointer;
+    }
+   nav a:hover{
+    background-color: darkgray;
+   }
+
+   .container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 30px;
+   }
+   .container h1{
+    margin-bottom: 20px;
+    color: #333;
+   }
+   form{
+    padding: 25px;
+    border-radius: 10px;
+    width: 400px;
+    height: 350px;
+    box-shadow: 0px 4px 10px rgba(0,0,3);
+   }
+   form p{
+    margin-bottom: 15px;
+   }
+   label{
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+   }
+   
+   input{
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid black;
+   }
+   button{
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background-color: gray;
+    color: black;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+   }
+   button:hover{
+    background-color: darkseagreen;
+   }
+   #result{
+    margin-top: 15px;
+    font-weight: bold;
+    color: black;
+   }
+   #weight-guide{
+    margin-top: 20px;
+    padding: 0.1px;
+    border-radius: 8px;
+   }
+   #weight-guide h3{
+    margin-bottom: 8px;
+   }
+   #weight-guide p{
+    font-size: 14px;
+    margin: 5px 0;
+   }
+
+   @media(max-width: 500px){
+    nav{
+        flex-direction:column;
+        gap: 8px;
+    }
+    form{
+        width:90%;
+    }
+   }
+
+   @keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+</style>
+<body>
+    <nav>
+        <a href="/" class="active">HOME</a>
+        <a target="_blank" href="https://www.youtube.com/@Rahulsingh-sl6fi" class="active">YouTube Channel</a>
+    </nav>
+    <div class="container">
+        <h1>BMI Calculator</h1>
+         <form>
+            <p><label>Height in CM</label><input type="text" id="height"></p>
+            <p><label>Weight in KG</label><input type="text" id="weight"></p>
+            <button>Calculate BMI</button>
+            <div id="results"></div>
+            <div id="weight-guide">
+                <h3>BMI Weight Guide</h3>
+                <p>Under Wight = Less than 18.6</p>
+                <p>Normal Range = 18.6 and 24.9</p>
+                <p>Overwight = Greater than 24.9</p>
+            </div>
+         </form>
+    </div>
+</body>
+<script src="bmi.js"></script>
+</html>

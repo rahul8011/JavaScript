@@ -1,0 +1,56 @@
+    *{
+        margin: 0%;
+        padding: 0%;
+        box-sizing: border-box;
+    }
+    nav{
+        background-color: white;
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+    }
+    nav a{
+        color: black;
+        border: 2px solid black;
+        border-radius: 4px;
+        padding: 4px;
+        cursor: pointer;
+    }
+    nav a:hover{
+        background-color: gray;
+    }
+   body {
+    background-color: #212121;
+    color: white;
+    min-height: 100vh; /* Full viewport height */
+    display: flex;
+    flex-direction: column; /* So navbar stays on top */
+}
+
+.project {
+    flex: 1; /* Take remaining space */
+    display: flex;
+    justify-content: center; /* Horizontal center */
+    align-items: center; /* Vertical center */
+    text-align: center;
+}
+
+table {
+    border-collapse: collapse; /* Merge borders */
+    background-color: white;
+    color: black;
+    min-width: 300px;
+    font-size: 18px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+th, td {
+    border: 2px solid black;
+    padding: 10px 15px;
+    text-align: center;
+}
+
+th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+}

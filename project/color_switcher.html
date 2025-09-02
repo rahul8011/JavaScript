@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        background-color: #d35e5e;
+        color: black;
+    }
+    nav{
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+        background-color: #333;
+        
+    }
+    nav a{
+         background-color:rgb(122, 118, 135);
+         color: white;
+         padding: 8px 12px;
+         border-radius: 5px;
+         text-decoration: none;
+         
+    }
+    .canvas{
+        text-align: center;
+        margin-top: 200px;
+    }
+   .title{
+       margin: auto;
+   }
+    .button{
+        display: inline-block;
+        width: 70px;
+        height: 70px;
+        margin: 5px;
+        cursor: pointer;
+        border: 2px solid black;
+    }
+    .creator{
+        position: fixed;
+        bottom: 10px;
+        right: 10px;
+        margin: 0%;
+    }
+    
+    
+</style>
+<body>
+   <nav>
+    <a href="/" aria-current="page">Home</a>
+    <a target="_blank" href="https://www.youtube.com/@Rahulsingh-sl6fi">YouTube Channel</a>
+   </nav> 
+
+   <div class="canvas">
+    <h1 class="title">Color Scheme Switcher</h1>
+    <span class="button" id="grey"></span>
+    <span class="button" id="White"></span>
+    <span class="button" id="blue"></span>
+    <span class="button" id="Yellow"></span>
+    <span class="button" id="purple"></span>
+    <span class="button" id="pink"></span>
+    <h2>
+        Try clicking on one of the colors above
+        <span>to change the background color of this page!</span>
+    </h2>
+    <h5 class="creator">Made by Rahul Kumar</h5>
+   </div>
+   <script src="switcher.js"></script>
+</body>
+</html>
